@@ -70,3 +70,60 @@
 .tr-creator .cm-like { font: 600 14px var(--mono); white-space: nowrap; }
 .tr-rank { font: 700 14px var(--mono); color: var(--muted); width: 18px; flex: none; }
 @media (max-width: 560px) { .tr-sec { margin-top: 36px; } .tr-creators { grid-template-columns: 1fr; } }
+
+/* Hodnosti (rovnaké prahy ako v appke) – štítok vedľa mena autora */
+.rk { display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; font: 600 12px/1 var(--mono); color: var(--ink); white-space: nowrap;
+  background: color-mix(in srgb, var(--rk, #9AA4B2) 26%, #FFFDF7); border: 1.5px solid var(--ink); border-radius: 999px; padding: 3px 9px 3px 4px; }
+.rk i { width: 16px; height: 16px; display: grid; place-items: center; border-radius: 50%; background: var(--rk, #9AA4B2); font: normal 10px/1 var(--sans); color: var(--ink); }
+.rk.big { font-size: 14px; padding: 4px 12px 4px 5px; margin-left: 6px; }
+.rk.big i { width: 22px; height: 22px; font-size: 13px; }
+.cm-author .rk, .tr-creator .rk, .lb-list .rk { margin: 2px 0 3px; }
+.cm-author em.cm-rk { display: block; font-style: normal; }
+.cm-author em.cm-rk:empty { display: none; }
+.rk-next { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; font: 13px var(--mono); color: var(--muted); }
+.rk-next b { color: var(--ink); }
+.rk-bar { width: 140px; height: 8px; border: 1.5px solid var(--ink); border-radius: 999px; background: #FFFDF7; overflow: hidden; flex: none; }
+.rk-bar > span { display: block; height: 100%; background: var(--rk, var(--marker)); }
+
+/* Rebríčky – trends.html */
+.lb-bar { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-bottom: 18px; }
+.lb-seg { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; background: #FFFDF7; }
+.lb-seg button { font: 600 13px var(--mono); color: var(--ink); background: none; border: 0; padding: 7px 14px; cursor: pointer; }
+.lb-seg button + button { border-left: 1.5px solid var(--ink); }
+.lb-seg button.on { background: var(--marker); }
+.lb-seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+.lb-note { font: 13px var(--mono); color: var(--muted); background: var(--paper-2); border-radius: 8px; padding: 8px 12px; margin: 0 0 16px; }
+.lb-podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: end; max-width: 760px; margin: 8px auto 22px; }
+.lb-pod { --m: #FFD95E; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; text-decoration: none; color: var(--ink); min-width: 0; transition: translate .2s ease; }
+.lb-pod:hover { translate: 0 -4px; }
+.lb-pod.silver { --m: #C8D0DA; }
+.lb-pod.bronze { --m: #D9965B; }
+.lb-pod b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-face { position: relative; display: block; }
+.lb-face > img, .lb-face > i { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; display: grid; place-items: center; background: var(--marker); font: normal 700 28px var(--sans); border: 3px solid var(--m); }
+.lb-pod.gold .lb-face > img, .lb-pod.gold .lb-face > i { width: 88px; height: 88px; box-shadow: 0 0 0 6px color-mix(in srgb, var(--m) 30%, transparent); }
+.lb-face > .cm-cover { width: 120px; height: 72px; border-radius: 10px; border: 3px solid var(--m); overflow: hidden; }
+.lb-face > .cm-cover span { font-size: 22px; }
+.lb-medal { position: absolute; top: -6px; left: -6px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--m); border: 1.5px solid var(--ink); font: 700 13px var(--mono); }
+.lb-score { font: 600 14px var(--mono); }
+.lb-step { align-self: stretch; display: grid; place-items: center; margin-top: 4px; font: 700 26px var(--mono); color: var(--ink); background: #FFFDF7; border: 1.5px solid var(--ink); border-top: 5px solid var(--m); border-radius: 10px 10px 0 0; box-shadow: 4px 4px 0 var(--paper-2); }
+.lb-pod.gold .lb-step { height: 90px; }
+.lb-pod.silver .lb-step { height: 64px; }
+.lb-pod.bronze .lb-step { height: 46px; }
+.lb-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-width: 760px; margin-inline: auto; }
+.lb-list a { display: flex; align-items: center; gap: 12px; padding: 10px 14px; text-decoration: none; color: var(--ink); background: #FFFDF7; border: 1.5px solid var(--ink); border-radius: 12px; transition: translate .2s ease, box-shadow .2s ease; }
+.lb-list a:hover { translate: 0 -2px; box-shadow: 4px 5px 0 var(--marker); }
+.lb-list img, .lb-list i { width: 38px; height: 38px; flex: none; border-radius: 50%; object-fit: cover; display: grid; place-items: center; background: var(--marker); font: normal 600 16px var(--sans); }
+.lb-list a > span:nth-of-type(2) { min-width: 0; flex: 1; }
+.lb-list b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-list small { display: block; color: var(--muted); font: 13px var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-list .cm-like { font: 600 14px var(--mono); white-space: nowrap; }
+.tr-creator .rk i, .lb-list .rk i, .cm-author .rk i { width: 16px; height: 16px; font-size: 10px; background: var(--rk); border: 0; }
+@media (max-width: 560px) {
+  .lb-podium { gap: 8px; }
+  .lb-face > img, .lb-face > i { width: 56px; height: 56px; font-size: 22px; }
+  .lb-pod.gold .lb-face > img, .lb-pod.gold .lb-face > i { width: 68px; height: 68px; }
+  .lb-face > .cm-cover { width: 84px; height: 54px; }
+  .lb-pod .rk { font-size: 11px; }
+  .lb-seg button { padding: 7px 10px; }
+}

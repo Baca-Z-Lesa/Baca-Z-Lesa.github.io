@@ -1,14 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B2A31"/><stop offset="1" stop-color="#15141A"/></linearGradient>
-    <clipPath id="box"><rect width="26" height="26" rx="6.2"/></clipPath>
-    <clipPath id="front"><rect x="7.02" y="5.72" width="11.96" height="15.08" rx="1.7"/></clipPath>
-  </defs>
-  <rect width="26" height="26" rx="6.2" fill="url(#bg)"/>
-  <g clip-path="url(#box)">
-    <rect x="3.38" y="6.24" width="11.96" height="15.08" rx="1.7" fill="#CFC8B8" transform="rotate(-16 9.36 13.78)"/>
-    <rect x="10.66" y="6.24" width="11.96" height="15.08" rx="1.7" fill="#F2EEE6" transform="rotate(14 16.64 13.78)"/>
-    <rect x="7.02" y="5.72" width="11.96" height="15.08" rx="1.7" fill="#FFD95E"/>
-    <rect x="7.02" y="5.72" width="11.96" height="7.54" fill="#5847D9" clip-path="url(#front)"/>
-  </g>
+  <rect width="26" height="26" rx="5.56" fill="#1C1A2B"/>
+  <g transform="translate(2.61 2.61) scale(.1856)"><rect width="52" height="52" rx="10" fill="#6C5CE7"/><circle cx="40" cy="12" r="5" fill="#FFD95E"/><polygon points="4,46 18,26 27,37 36,27 48,46" fill="#DCD6FF"/></g>
+  <g transform="translate(13.74 2.61) scale(.1856)"><rect width="52" height="52" rx="10" fill="#10B6A0"/><g fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="17,17 9,26 17,35"/><polyline points="35,17 43,26 35,35"/><line x1="29" y1="15" x2="23" y2="37"/></g></g>
+  <g transform="translate(2.61 13.74) scale(.1856)"><rect width="52" height="52" rx="10" fill="#FFB547"/><polygon points="26,11 39,18.5 26,26 13,18.5" fill="#FFF3D6"/><polygon points="13,18.5 26,26 26,41 13,33.5" fill="#B86E06"/><polygon points="26,26 39,18.5 39,33.5 26,41" fill="#DE8E14"/></g>
+  <g transform="translate(13.74 13.74) scale(.1856)"><rect width="52" height="52" rx="10" fill="#FF5E7E"/><polygon points="19,14 19,38 38,26" fill="#fff"/></g>
 </svg>

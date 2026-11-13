@@ -3,7 +3,7 @@
 // Všetko ostatné z tohto webu: network-first, pri výpadku siete z cache.
 // Supabase (a iné cudzie domény) sa nikdy necachujú.
 // Pri zmene zoznamu alebo správania zvýš verziu.
-var VERSION = "pg-v1";
+var VERSION = "pg-v2";
 
 var PRECACHE = [
   "app.html",

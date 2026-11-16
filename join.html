@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pozvánka do tímu — Project Gallery</title>
+<meta name="description" content="Pripoj sa k tímovému projektu v Project Gallery jedným klikom.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .join { max-width: 560px; margin: 64px auto; padding: 0 16px; }
+  .join h1 { font-size: 1.7rem; margin: 0 0 6px; overflow-wrap: anywhere; }
+  .join .meta { opacity: .7; margin: 0 0 22px; overflow-wrap: anywhere; }
+  .join .acts { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
+  .join .note { opacity: .65; font-size: .92rem; line-height: 1.5; }
+  .join code { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><img class="logo" src="assets/img/logo.svg" width="26" height="26" alt=""> Project Gallery</a>
+  </div>
+</header>
+<main class="join">
+  <p class="note">Pozvánka do tímu</p>
+  <h1 id="name">Načítavam…</h1>
+  <p class="meta" id="meta"></p>
+  <div class="acts" id="acts" hidden>
+    <a class="btn btn-ink" id="open" href="#">Otvoriť v Project Gallery</a>
+    <a class="btn btn-line" data-href="download" href="#">Stiahnuť appku (Windows)</a>
+  </div>
+  <p class="note" id="help" hidden>
+    Nemáš ešte Project Gallery? Stiahni ju, nainštaluj a potom klikni na tento odkaz znova.
+    Appka projekt stiahne, skontroluje potrebné programy (git, Unity, Blender…) a pridá ho do galérie.
+    Ak sa nič neotvorí, skopíruj v appke cez <b>Ctrl+K → Pripojiť sa k projektu odkazom</b> tento kód:
+    <code id="tok"></code>
+  </p>
+</main>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(function () {
+  var S = window.SITE || {};
+  var t = new URLSearchParams(location.search).get("t") || "";
+  var nameEl = document.getElementById("name"), metaEl = document.getElementById("meta");
+  function txt(el, s) { el.textContent = s; }   // nikdy innerHTML – údaje sú od používateľov
+  if (!/^[A-Za-z0-9_-]{8,64}$/.test(t)) { txt(nameEl, "Neplatná pozvánka"); txt(metaEl, "Odkaz je neúplný – popros o nový."); return; }
+  var app = "projectgallery://join/" + t;
+  document.getElementById("open").href = app;
+  txt(document.getElementById("tok"), t);
+  function show(name, meta) {
+    txt(nameEl, name); txt(metaEl, meta);
+    document.getElementById("acts").hidden = false;
+    document.getElementById("help").hidden = false;
+  }
+  // náhľad (supabase/008_teams.sql – team_peek je dostupná bez prihlásenia); bez neho sa ukážu aspoň tlačidlá
+  fetch(S.supabaseUrl + "/rest/v1/rpc/team_peek", {
+    method: "POST", headers: { apikey: S.supabaseKey, "Content-Type": "application/json" }, body: JSON.stringify({ p_token: t })
+  }).then(function (r) { return r.ok ? r.json() : undefined; }).then(function (j) {
+    if (j === null) { txt(nameEl, "Pozvánka vypršala"); txt(metaEl, "Popros niekoho z tímu o novú."); return; }
+    if (!j) { show("Tímový projekt", ""); return; }
+    var m = (j.members || 0) + " členov" + (j.kind ? " · " + j.kind : "") + (j.repo ? " · " + j.repo : "");
+    show(j.name || "Tímový projekt", m);
+  }).catch(function () { show("Tímový projekt", ""); });
+})();
+</script>
+</body>
+</html>

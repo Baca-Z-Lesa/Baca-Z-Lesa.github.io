@@ -1,7 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26">
-  <rect width="26" height="26" rx="5.56" fill="#1C1A2B"/>
-  <g transform="translate(2.61 2.61) scale(.1856)"><rect width="52" height="52" rx="10" fill="#6C5CE7"/><circle cx="40" cy="12" r="5" fill="#FFD95E"/><polygon points="4,46 18,26 27,37 36,27 48,46" fill="#DCD6FF"/></g>
-  <g transform="translate(13.74 2.61) scale(.1856)"><rect width="52" height="52" rx="10" fill="#10B6A0"/><g fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="17,17 9,26 17,35"/><polyline points="35,17 43,26 35,35"/><line x1="29" y1="15" x2="23" y2="37"/></g></g>
-  <g transform="translate(2.61 13.74) scale(.1856)"><rect width="52" height="52" rx="10" fill="#FFB547"/><polygon points="26,11 39,18.5 26,26 13,18.5" fill="#FFF3D6"/><polygon points="13,18.5 26,26 26,41 13,33.5" fill="#B86E06"/><polygon points="26,26 39,18.5 39,33.5 26,41" fill="#DE8E14"/></g>
-  <g transform="translate(13.74 13.74) scale(.1856)"><rect width="52" height="52" rx="10" fill="#FF5E7E"/><polygon points="19,14 19,38 38,26" fill="#fff"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+<rect x=".6" y=".6" width="34.8" height="34.8" rx="8" fill="#191528" stroke="#514568"/>
+<path fill="#cdbaff" d="M6 29V11Q6 6 11 6H14L19 13 14 19 13 17Z"/>
+<path fill="#a586ff" d="M30 7V25Q30 30 25 30H22L17 23 22 17 23 19Z"/>
 </svg>

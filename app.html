@@ -4,22 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Your gallery — Project Gallery</title>
-<meta name="description" content="Your Project Gallery projects in the browser – status, tasks and notes synced from your computer.">
+<title>Your gallery — Neural</title>
+<meta name="description" content="Your projects in Neural in the browser – status, tasks and notes synced from your computer.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/community.css">
 <link rel="stylesheet" href="assets/css/app.css">
-<meta name="theme-color" content="#F2EEE6">
+<meta name="theme-color" content="#080810">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/img/app-icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Gallery">
+<link rel="stylesheet" href="assets/css/neural.css">
 </head>
 <body>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="index.html"><img class="logo" src="assets/img/logo.svg" width="26" height="26" alt=""> Project Gallery</a>
+    <a class="brand" href="index.html"><img class="logo" src="assets/img/logo.svg" width="32" height="32" alt="">Neural</a>
     <nav><a href="explore.html">Community</a><a href="trends.html">Trends</a><a href="index.html#how">How it works</a><a href="app.html">My gallery</a><a href="account.html">Account</a><a class="nav-dl" data-href="download" href="#">Download</a></nav>
   </div>
 </header>
@@ -54,7 +55,7 @@
       </form>
 
       <p class="ap-msg" id="authMsg" role="alert" hidden></p>
-      <p class="ap-dl">Don't have the app yet? <a data-href="download" href="#">Download Project Gallery for Windows</a> — your projects sync here automatically.</p>
+      <p class="ap-dl">Don't have the app yet? <a data-href="download" href="#">Download Neural for Windows</a> — your projects sync here automatically.</p>
     </div>
   </section>
 
@@ -113,5 +114,6 @@ if ("serviceWorker" in navigator) {
   try { navigator.serviceWorker.register("sw.js").catch(function () {}); } catch (e) {}
 }
 </script>
+<script src="assets/js/neural.js"></script>
 </body>
 </html>

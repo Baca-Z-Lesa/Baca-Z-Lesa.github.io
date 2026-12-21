@@ -26,7 +26,7 @@
       if (/^https?:\/\//.test(url)) { a.target = "_blank"; a.rel = "noopener"; }   // externý obchod v novej karte
     } else if (S.email) {
       var plan = key === "buyStudent" ? "Pro Student" : "Pro";
-      a.href = "mailto:" + S.email + "?subject=" + encodeURIComponent("Project Gallery " + plan + " licence");
+      a.href = "mailto:" + S.email + "?subject=" + encodeURIComponent("Neural " + plan + " licence");
     }
   });
 

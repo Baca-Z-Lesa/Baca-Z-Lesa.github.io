@@ -8,3 +8,4 @@ app/data/
 shared/
 # veľké binárky
 downloads/*.exe
+!downloads/ProjectGallery-Setup-3.0.0.exe

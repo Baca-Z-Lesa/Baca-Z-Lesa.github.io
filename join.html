@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pozvánka do tímu — Project Gallery</title>
-<meta name="description" content="Pripoj sa k tímovému projektu v Project Gallery jedným klikom.">
+<title>Pozvánka do tímu — Neural</title>
+<meta name="description" content="Pripoj sa k tímovému projektu v Neural jedným klikom.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
@@ -16,11 +16,12 @@
   .join .note { opacity: .65; font-size: .92rem; line-height: 1.5; }
   .join code { overflow-wrap: anywhere; }
 </style>
+<link rel="stylesheet" href="assets/css/neural.css">
 </head>
 <body>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="index.html"><img class="logo" src="assets/img/logo.svg" width="26" height="26" alt=""> Project Gallery</a>
+    <a class="brand" href="index.html"><img class="logo" src="assets/img/logo.svg" width="32" height="32" alt="">Neural</a>
   </div>
 </header>
 <main class="join">
@@ -28,11 +29,11 @@
   <h1 id="name">Načítavam…</h1>
   <p class="meta" id="meta"></p>
   <div class="acts" id="acts" hidden>
-    <a class="btn btn-ink" id="open" href="#">Otvoriť v Project Gallery</a>
+    <a class="btn btn-ink" id="open" href="#">Otvoriť v Neural</a>
     <a class="btn btn-line" data-href="download" href="#">Stiahnuť appku (Windows)</a>
   </div>
   <p class="note" id="help" hidden>
-    Nemáš ešte Project Gallery? Stiahni ju, nainštaluj a potom klikni na tento odkaz znova.
+    Nemáš ešte Neural? Stiahni ju, nainštaluj a potom klikni na tento odkaz znova.
     Appka projekt stiahne, skontroluje potrebné programy (git, Unity, Blender…) a pridá ho do galérie.
     Ak sa nič neotvorí, skopíruj v appke cez <b>Ctrl+K → Pripojiť sa k projektu odkazom</b> tento kód:
     <code id="tok"></code>
@@ -66,5 +67,6 @@
   }).catch(function () { show("Tímový projekt", ""); });
 })();
 </script>
+<script src="assets/js/neural.js"></script>
 </body>
 </html>

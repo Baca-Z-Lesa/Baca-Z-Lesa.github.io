@@ -286,7 +286,7 @@
     var res = sorted(st.list.filter(matches));
     $("count").textContent = st.list.length ? res.length + (res.length === 1 ? " project" : " projects") : "";
     if (!st.list.length) {
-      grid.innerHTML = '<div class="ap-empty"><b>No projects yet.</b><p>Open Project Gallery on your computer and sign in – your projects sync here automatically.</p>' +
+      grid.innerHTML = '<div class="ap-empty"><b>No projects yet.</b><p>Open Neural on your computer and sign in – your projects sync here automatically.</p>' +
         '<a class="btn btn-ink btn-s" data-href="download" href="' + esc((window.SITE && window.SITE.download) || "#") + '">Download the app</a></div>';
       return;
     }
@@ -381,7 +381,7 @@
       panel.scrollTop = 0;
       box.querySelector(".ap-close").focus();
     }
-    document.title = title(p) + " — Project Gallery";
+    document.title = title(p) + " — Neural";
   }
   function unmountEditor() {
     var ed = $("editor");
@@ -397,7 +397,7 @@
     openKey = null;
     document.body.classList.remove("ap-lock");
     ["main", "top", "foot"].forEach(function (c) { var el = c === "main" ? $("main") : document.querySelector("." + c); if (el) el.inert = false; });
-    document.title = "Your gallery — Project Gallery";
+    document.title = "Your gallery — Neural";
     if (!silent && lastFocus && document.contains(lastFocus)) lastFocus.focus();
     else if (!silent) { var c = document.querySelector('.ap-pc[data-key="' + (window.CSS && CSS.escape ? CSS.escape(lastKey || "") : "") + '"]'); if (c) c.focus(); }
   }

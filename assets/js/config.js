@@ -13,9 +13,8 @@ window.SITE = {
   pricePro: "4.99 €",
   priceStudent: "2.49 €",
 
-  version: "2.5.2",
-  // inštalátor z GitHub Releases (downloads/*.exe nie je v gite, na GitHub Pages by nefungoval)
-  download: "https://github.com/Baca-Z-Lesa/ProjectGallery-releases/releases/download/v2.5.2/ProjectGallery-Setup-2.5.2.exe",
+  version: "3.0.0",
+  download: "downloads/ProjectGallery-Setup-3.0.0.exe",
   github: "https://github.com/Baca-Z-Lesa",
 
   // účty (Supabase) – rovnaké ako APP_SUPABASE_URL / APP_SUPABASE_KEY v aplikácii; kľúč je verejný (publishable)

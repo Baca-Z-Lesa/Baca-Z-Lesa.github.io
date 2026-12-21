@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>New idea — Project Gallery</title>
-<meta name="description" content="Jot down a project idea – it lands in the Idea inbox of your Project Gallery app.">
-<meta name="theme-color" content="#F2EEE6">
+<title>New idea — Neural</title>
+<meta name="description" content="Jot down a project idea – it lands in the Idea inbox of your Neural app.">
+<meta name="theme-color" content="#080810">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/img/app-icon-180.png">
@@ -23,7 +23,7 @@
   .idea-box { display: flex; flex-direction: column; gap: 14px; }
   .idea textarea, .idea input {
     width: 100%; font: 18px/1.5 var(--sans); color: var(--ink);
-    background: #fff; border: 1.5px solid var(--ink); border-radius: 10px;
+    background: var(--paper-2); border: 1.5px solid var(--ink); border-radius: 10px;
     box-shadow: 4px 4px 0 var(--paper-2); padding: 14px 16px; outline: none;
   }
   .idea textarea { min-height: 38vh; max-height: 70vh; resize: vertical; }
@@ -53,11 +53,12 @@
     .idea-row .idea-hint { display: none; }
   }
 </style>
+<link rel="stylesheet" href="assets/css/neural.css">
 </head>
 <body>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="index.html"><img class="logo" src="assets/img/logo.svg" width="26" height="26" alt=""> Project Gallery</a>
+    <a class="brand" href="index.html"><img class="logo" src="assets/img/logo.svg" width="32" height="32" alt="">Neural</a>
     <nav><a href="explore.html">Community</a><a href="trends.html">Trends</a><a href="index.html#how">How it works</a><a href="app.html">My gallery</a><a href="account.html">Account</a><a class="nav-dl" data-href="download" href="#">Download</a></nav>
   </div>
 </header>
@@ -70,7 +71,7 @@
 
   <!-- prihlásenie -->
   <form class="idea-box" id="signin" hidden novalidate>
-    <p class="lede" style="font-size:17px;margin:0">Sign in with your Project Gallery account. We'll e-mail you a 6-digit code.</p>
+    <p class="lede" style="font-size:17px;margin:0">Sign in with your Neural account. We'll e-mail you a 6-digit code.</p>
     <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-label="E-mail">
     <input id="code" class="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" aria-label="Code from e-mail" hidden>
     <div class="idea-row">
@@ -233,5 +234,6 @@ if ("serviceWorker" in navigator) {
   try { navigator.serviceWorker.register("sw.js").catch(function () {}); } catch (e) {}
 }
 </script>
+<script src="assets/js/neural.js"></script>
 </body>
 </html>

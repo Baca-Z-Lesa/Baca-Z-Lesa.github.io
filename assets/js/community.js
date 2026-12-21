@@ -145,7 +145,7 @@
     api("/rest/v1/public_projects?select=" + SELECT + "&id=eq." + id).then(function (rows) {
       var p = rows[0];
       if (!p) { $("detail").innerHTML = '<p class="cm-empty">This project isn\'t public (anymore).</p>'; return; }
-      document.title = p.name + " — Project Gallery Community";
+      document.title = p.name + " — Neural Community";
       var a = p.author || {};
       var links = "";
       if (safeUrl(p.repo_url)) links += '<a class="btn btn-ink" href="' + esc(p.repo_url) + '" target="_blank" rel="noopener">View the code ↗</a>';
@@ -233,7 +233,7 @@
         if (followers >= 10) badges.push("Followed");
         if (unity) badges.push("Unity creator");
         if (cop.length) badges.push("Team player");
-        document.title = (pr.name || "Creator") + " — Project Gallery Community";
+        document.title = (pr.name || "Creator") + " — Neural Community";
         var links = (safeUrl(pr.github) ? '<a href="' + esc(pr.github) + '" target="_blank" rel="noopener">GitHub ↗</a> ' : "") +
                     (safeUrl(pr.website) ? '<a href="' + esc(pr.website) + '" target="_blank" rel="noopener">Website ↗</a>' : "");
         $("profile").innerHTML = '<div class="cm-profile">' + (safeUrl(pr.avatar_url) ? '<img class="av" src="' + esc(pr.avatar_url) + '" alt="">' : '<i class="av">' + esc((pr.name || "?")[0]) + "</i>") +

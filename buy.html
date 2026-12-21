@@ -4,18 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Get Pro — Project Gallery</title>
+<title>Get Pro — Neural</title>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/shop.css">
+<link rel="stylesheet" href="assets/css/neural.css">
 </head>
 <body>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="index.html">
-      <img class="logo" src="assets/img/logo.svg" width="26" height="26" alt="">
-      Project Gallery
-    </a>
+    <a class="brand" href="index.html"><img class="logo" src="assets/img/logo.svg" width="32" height="32" alt="">Neural</a>
     <nav><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a></nav>
   </div>
 </header>
@@ -54,7 +52,7 @@
 
   <aside class="co-sum">
     <h2>Your order</h2>
-    <div class="sum-row"><span id="planName">Project Gallery Pro</span><b class="price-now">4.99 €</b></div>
+    <div class="sum-row"><span id="planName">Neural Pro</span><b class="price-now">4.99 €</b></div>
     <ul>
       <li>Portfolio website export</li>
       <li>Presentation to PDF</li>
@@ -88,7 +86,7 @@
 
   document.getElementById("plan").value = student ? "student" : "pro";
   document.getElementById("title").textContent = student ? "Pro, student price." : "Get Pro.";
-  document.getElementById("planName").textContent = student ? "Project Gallery Pro Student" : "Project Gallery Pro";
+  document.getElementById("planName").textContent = student ? "Neural Pro Student" : "Neural Pro";
   document.querySelectorAll(".price-now").forEach(function (el) { el.textContent = price; });
 
   var school = document.getElementById("schoolField");
@@ -108,5 +106,6 @@
   }
 })();
 </script>
+<script src="assets/js/neural.js"></script>
 </body>
 </html>

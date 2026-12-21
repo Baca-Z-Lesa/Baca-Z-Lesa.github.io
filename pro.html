@@ -27,11 +27,39 @@
 <section class="feature reveal" id="build"><div><small>Developer tools</small><h2>Build and <em>share.</em></h2><p>Run builds, capture screenshots and create GitHub repositories. Export your work as a portfolio website or PDF presentation.</p></div><button class="frame" aria-label="Enlarge Git changes"><img width="1440" height="900" loading="lazy" src="assets/img/neural/git.png" alt="Git changes"></button></section>
 <section class="feature reveal" id="backups"><div><small>Backups</small><h2>Keep a <em>restore point.</em></h2><p>Schedule automatic backups and compare the files in an archive with your current project before restoring.</p></div><button class="frame" aria-label="Enlarge Backup comparison"><img width="1440" height="900" loading="lazy" src="assets/img/neural/backups.png" alt="Backup comparison"></button></section>
 <section class="block" id="beta"><h2>Join the <em>Pro beta.</em></h2>
-<div class="plans"><article><h3>Find your Computer ID</h3><p>Open Neural and press Ctrl + K. Search for About &amp; license, then copy your Computer ID. Each beta code works on one computer.</p><a class="action primary" data-href="download" href="downloads/ProjectGallery-Setup-3.0.0.exe"><svg viewBox="0 0 20 20" fill="currentColor" width="17" height="17" aria-hidden="true"><path d="M1 3l8-1v7H1zm9-1 9-1v8h-9zM1 10h8v8l-8-1zm9 0h9v9l-9-1z"/></svg> Download for Windows</a></article>
-<article><h3>Request a free code</h3><p>Include your Computer ID in the email. Students can mention their school. Paste the code you receive into About &amp; license and choose Activate.</p><a class="action primary" id="betaMail" data-href="mailto" href="#">Request a code <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></article></div>
+<div class="beta-layout">
+  <div>
+    <h3>Try Neural Pro for free</h3>
+    <p>Use the email you use in Neural. We’ll review your request and enable Pro on your account if approved. Sign in with the same email in the Windows app.</p>
+    <p>Your answers and account email are visible to Neural administrators for beta review. <a href="privacy.html">Privacy</a></p>
+  </div>
+  <form id="betaForm" class="beta-form">
+    <label>Neural account email
+      <input id="betaEmail" type="email" placeholder="you@example.com" autocomplete="email" maxlength="200" required>
+    </label>
+    <button id="changeEmail" type="button" hidden>Use another account</button>
+    <label id="codeField" hidden>Email verification code
+      <input id="betaCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,8}" maxlength="8" disabled>
+    </label>
+    <label>What would you like to test?
+      <select id="betaFeature" required>
+        <option value="">Select a feature</option>
+        <option>AI assistant</option><option>Build tools</option><option>Automatic backups</option>
+        <option>Portfolio and PDF exports</option><option>Community publishing</option><option>Other</option>
+      </select>
+    </label>
+    <label>What are you building?
+      <textarea id="betaProject" rows="4" placeholder="Describe your project and how you would use Pro." minlength="10" maxlength="600" required></textarea>
+    </label>
+    <button class="action primary" id="betaSubmit" disabled>Send verification code</button>
+    <p id="betaStatus" role="status" aria-live="polite"></p>
+    <noscript>Enable JavaScript to verify your email and submit your request.</noscript>
+  </form>
+</div>
 <p id="buy">Planned one-time pricing after beta · Pro <span data-site="pricePro"></span> · Student <span data-site="priceStudent"></span></p></section>
 </div><section class="end shell"><h2>Bring your projects <em>together.</em></h2><a class="action primary" data-href="download" href="downloads/ProjectGallery-Setup-3.0.0.exe"><svg viewBox="0 0 20 20" fill="currentColor" width="17" height="17" aria-hidden="true"><path d="M1 3l8-1v7H1zm9-1 9-1v8h-9zM1 10h8v8l-8-1zm9 0h9v9l-9-1z"/></svg> Download for Windows</a></section>
 </main><footer class="shell bottom"><a class="wordmark" href="index.html"><img width="34" height="34" src="assets/img/logo.svg" alt="">Neural</a><div><a href="app.html">My gallery</a><a href="idea.html">Idea inbox</a><a href="account.html">Account</a><a data-href="mailto" href="#">Contact</a><a data-href="github" href="#">GitHub</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div><small>© <span data-year></span> <span data-site="author"></span></small></footer>
 <dialog id="viewer" aria-label="Screenshot"><button class="dismiss" aria-label="Close">×</button><img alt=""></dialog>
 <script src="assets/js/config.js"></script><script src="assets/js/main.js"></script>
+<script src="assets/js/pg.js"></script><script src="assets/js/beta.js"></script>
 <script src="assets/js/universe.js"></script><script src="assets/js/neural.js"></script></body></html>

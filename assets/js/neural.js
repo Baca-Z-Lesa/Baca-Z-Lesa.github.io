@@ -63,8 +63,6 @@
     viewer.showModal();
   });
   viewer.onclick=()=>viewer.close();
-  const beta=document.querySelector('#betaMail');
-  if(beta)beta.href='mailto:'+SITE.email+'?subject=Neural%20Pro%20beta&body=Computer%20ID%3A%20';
   if(!motion.matches && window.IntersectionObserver) {
     const observer=new IntersectionObserver(entries=>{
       for(const entry of entries)if(entry.isIntersecting){

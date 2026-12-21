@@ -174,3 +174,19 @@ input::placeholder,textarea::placeholder{color:#9995af}
 @media(min-width:621px) and (max-width:859px){
   .landing .hero h1{font-size:6.7vw}
 }
+
+.beta-layout{display:grid;grid-template-columns: .85fr 1.15fr;gap:7%;margin:36px 0}
+.beta-layout h3{font-size:28px;margin:12px 0}
+.beta-layout p+p{margin-top:20px;font-size:15px}
+.beta-layout a,#changeEmail{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.beta-form{display:grid;gap:20px;background:var(--glass);padding:clamp(20px,3vw,34px);border:1px solid var(--line);border-radius:20px;min-width:0}
+.beta-form label{font-size:15px;font-weight:500;min-width:0}
+.beta-form :is(input,textarea,select){display:block;width:100%;margin-top:7px;background:#0b0b16;border:1px solid #47405d;border-radius:10px;padding:12px;font-size:16px;font-weight:400}
+.beta-form textarea{resize:vertical;min-height:110px}
+.beta-form :disabled{opacity:.68}
+.beta-form [hidden],#betaStatus:empty{display:none}
+#changeEmail{justify-self:start;background:none;border:0;padding:0;font-size:14px}
+#betaStatus{font-size:16px;color:#d9ceff}
+#betaStatus[data-error=true]{color:#ffb1b8}
+#betaForm[data-sent] > :not(#betaStatus){display:none}
+@media(max-width:760px){.beta-layout{grid-template-columns:1fr;gap:22px}}

@@ -27,6 +27,12 @@
   }
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const viewer=document.querySelector('#viewer');
+  function progress(){
+    const max=document.documentElement.scrollHeight-innerHeight;
+    document.documentElement.style.setProperty('--read',max>0?Math.min(1,Math.max(0,scrollY/max)):0);
+  }
+  addEventListener('scroll',progress,{passive:true});
+  progress();
   if (!viewer) return;
   const screens=[...document.querySelectorAll('[data-shot]')];
   const image=document.querySelector('#tour img');
@@ -38,7 +44,11 @@
     for(const button of screens)button.setAttribute('aria-pressed',String(button===active));
     image.src='assets/img/neural/'+active.dataset.shot+'.png';
     image.alt='Neural '+active.textContent;
-    if(!motion.matches)image.animate([{opacity:.55,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:270});
+    if(!motion.matches){
+      image.getAnimations().forEach(animation=>animation.cancel());
+      image.animate([{opacity:.35,clipPath:'polygon(0 0, 40% 0, 10% 100%, 0 100%)'},
+        {opacity:1,clipPath:'polygon(0 0, 130% 0, 100% 100%, 0 100%)'}],{duration:480,easing:'cubic-bezier(.2,.8,.2,1)'});
+    }
   }
   function stop(){
     clearInterval(timer);
@@ -70,6 +80,6 @@
         observer.unobserve(entry.target);
       }
     });
-    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+    document.querySelectorAll('.feature>div,.feature .frame,.plans article,.maker,.questions').forEach(el=>observer.observe(el));
   }
 })();

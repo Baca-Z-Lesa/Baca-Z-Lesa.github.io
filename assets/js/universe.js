@@ -1,6 +1,7 @@
 // The planet textures and star field are generated once per layout.
 (() => {
-  const canvas = document.querySelector('.universe canvas');
+  const canvas = document.querySelector('.orbit canvas');
+  if (!canvas) return;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -49,8 +50,9 @@
     c.putImageData(image,0,0);
     return c.canvas;
   }
-  const planets = [planet(false),planet(true)];
-  let width,height,scale,sky,points,paths,left,right;
+  const icy = canvas.parentElement.classList.contains('ice');
+  const globe = planet(icy);
+  let width,height,scale,sky;
   let px=0,py=0,dx=0,dy=0,clock=0,previous=0,frame=0,visible=true;
   function flare(c,x,y,size,blue=false) {
     c.save();
@@ -67,97 +69,101 @@
     c.fill();
     c.restore();
   }
-  function build() {
-    width=canvas.clientWidth;
-    height=canvas.clientHeight;
-    scale=Math.min(devicePixelRatio||1,2);
-    canvas.width=Math.round(width*scale);
-    canvas.height=Math.round(height*scale);
-    ctx.scale(scale,scale);
-    sky=layer(canvas.width,canvas.height);
-    sky.scale(scale,scale);
-    seed=176;
-    const compact=width<860;
-    const base=compact?460:Math.min(570,420+width*.053);
-    left=[width*(compact?.016:.087),compact?175:base*.626,compact?28:Math.min(84,width*.052)];
-    right=[width*(compact?.975:.909),compact?72:base*.267,compact?21:Math.min(51,width*.032)];
-    if(compact && width>620) left[0]=-8;
-    haze(sky,width*.11,base*.69,width*.29,'#44269c4a');
-    haze(sky,width*.9,base*.67,width*.33,'#4836a446');
-    haze(sky,width*.5,base+120,Math.min(width*.48,750),'#743dee49');
-    for(let i=0;i<width*1.25;i++){
-      const x=random()*width,y=random()*height;
-      const r=.2+Math.pow(random(),5)*1.05;
-      sky.fillStyle='rgba(215,211,255,'+(.15+random()*.66)+')';
-      sky.beginPath();sky.arc(x,y,r,0,tau);sky.fill();
+  const scene=canvas.parentElement;
+  const pause=scene.querySelector('.pause');
+  let paused=false, burst=-10, focus=0;
+  const nodes=[...scene.querySelectorAll('.satellite')];
+  const note=scene.querySelector('output');
+  function select(index){
+    focus=index;
+    nodes.forEach((node,i)=>node.setAttribute('aria-pressed',String(i===index)));
+    note.textContent=nodes[index].dataset.note;
+    if(!paused&&!reduced.matches){
+      burst=clock;
+      note.animate([{opacity:0,translate:'0 6px'},{opacity:1,translate:'0 0'}],{duration:360});
     }
-    paths=[];
-    // Interleaved filaments with a fine trail of stardust at their leading edges.
-    for(const dir of [-1,1]) {
-      const point=(u,k)=>{
-        const x=dir===1?width*(1-u*.68):width*u*.68;
-        const y=base+(dir===1?-82:-60)+u*160+Math.sin(7*u+dir*.78+k*.54)*52
-              +k*(38+42*Math.cos(8*u+dir))+54*Math.sin(u*2.7);
-        return [x,y];
-      };
-      for(let i=0;i<48;i++){
-        const k=i/24-1;
-        const grad=sky.createLinearGradient(0,0,width,0);
-        const hue=dir===1?'149,154,255':'187,124,255';
-        const opacity=i%9===0?.76:.21;
-        const stops=dir===1?[.35,.76,1]:[0,.24,.65];
-        stops.forEach((v,n)=>grad.addColorStop(v,'rgba('+hue+','+(n===1?opacity:opacity*.1)+')'));
-        sky.strokeStyle=grad;
-        sky.lineWidth=i%9===0?1.05:.6;
-        sky.beginPath();
-        for(let j=0;j<=180;j++)sky.lineTo(...point(j/180,k));
-        sky.stroke();
-        if(i%9===0)paths.push(u=>point(u,k));
-      }
-      for(let i=0;i<5200;i++){
-        const u=random()*.76;
-        const [x,y]=point(u,(random()-.5)*1.8);
-        const size=.32+random()**5*1.36;
-        sky.fillStyle='rgba(192,163,255,'+(random()*.72)+')';
-        sky.fillRect(x,y+(random()-.5)*random()*115,size,size);
-      }
-    }
-    for(const [x,y,r] of [left,right])haze(sky,x,y,r*2.15,'#895eff63');
-    points=[[.195,.25,6],[.26,.79,7],[.06,.12,3],[.795,.54,6],[.955,.72,8],[.685,.13,4],[.128,.95,4],[.378,.09,3]];
-    points=points.map(([x,y,r])=>[x*width,y*base,compact?r*.53:r]);
     draw();
   }
-  function globe([x,y,r],index) {
-    ctx.save();
-    ctx.translate(x+dx*(index?9:15),y+dy*12+Math.sin(clock*.67+index*3)*4);
-    ctx.rotate(index?.42:-.36);
-    function ring(front) {
-      for(let i=0;i<22;i++){
-        ctx.beginPath();
-        ctx.ellipse(0,0,r*(1.36+i*.034),r*(.235+i*.008),0,front?0:Math.PI,front?Math.PI:tau);
-        ctx.strokeStyle='rgba(206,179,255,'+(i===2||i===15?.75:i>11&&i<15?.02:.13+i%4*.047)+')';
-        ctx.lineWidth=r*.014;
-        ctx.stroke();
-      }
+  nodes.forEach((node,i)=>node.onclick=()=>select(i));
+  pause.onclick=()=>{
+    paused=!paused;
+    pause.setAttribute('aria-label',paused?'Resume animation':'Pause animation');
+    pause.textContent=paused?'▶':'Ⅱ';
+    sync();
+  };
+  // Two transparent layers keep the far side of the rings behind the planet.
+  const rings=[0,1].map(side=>{
+    const c=layer(1440,480);
+    c.translate(720,240);
+    for(let i=0;i<42000;i++){
+      const radius=320+random()*375;
+      if(radius>482&&radius<512 || radius>590&&radius<600)continue;
+      const a=(side?0:Math.PI)+random()*Math.PI;
+      const alpha=.13+.33*Math.pow(Math.sin(radius*.084),4)+(radius<460?.22:0);
+      c.fillStyle=(icy?'rgba(152,206,255,':'rgba(208,194,255,')+alpha+')';
+      c.fillRect(Math.cos(a)*radius,Math.sin(a)*radius*.27+(random()-.5)*random()*35,random()*3+.6,1.3);
     }
-    if(!index)ring(false);
-    ctx.drawImage(planets[index],-r,-r,r*2,r*2);
-    if(!index)ring(true);
-    ctx.restore();
+    return c.canvas;
+  });
+  // The gallery uses a single still texture for projects without artwork.
+  if(document.querySelector('.ap,.cm,#cmLive')){
+    const cover=layer(640,420);
+    cover.translate(320,210);
+    cover.rotate(-.43);
+    cover.drawImage(rings[0],-312,-104,624,208);
+    cover.drawImage(globe,-130,-130,260,260);
+    cover.drawImage(rings[1],-312,-104,624,208);
+    document.documentElement.style.setProperty('--cover-globe','url('+cover.canvas.toDataURL('image/webp',.9)+')');
+  }
+  function build(){
+    width=canvas.clientWidth;height=canvas.clientHeight;
+    if(!width||!height)return;
+    scale=Math.min(devicePixelRatio||1,2);
+    canvas.width=Math.round(width*scale);canvas.height=Math.round(height*scale);
+    ctx.scale(scale,scale);
+    sky=layer(canvas.width,canvas.height);sky.scale(scale,scale);
+    seed=176;
+    haze(sky,width*.57,height*.4,width*.43,icy?'#386fbd85':'#7444cb80');
+    for(let i=0;i<1050;i++){
+      sky.fillStyle='rgba(226,219,255,'+random()*.65+')';
+      sky.fillRect(random()*width,random()*height,random()*1.5,.9);
+    }
+    draw();
   }
   function draw(){
+    if(!sky)return;
+    const r=Math.min(width*.208,height*.251);
     ctx.clearRect(0,0,width,height);
     ctx.drawImage(sky.canvas,0,0,width,height);
-    points.forEach(([x,y,r],i)=>flare(ctx,x+dx*4,y+dy*4,r*(.85+.24*Math.sin(clock*1.8+i*7)),i%2));
-    paths.forEach((path,i)=>{
-      const u=(clock*.046+i*.173)%1;
-      const [x,y]=path(u);
-      flare(ctx,x,y,2.7*Math.sin(Math.PI*u),i>5);
-    });
-    globe(left,0);globe(right,1);
+    ctx.save();
+    ctx.translate(width*.5+dx*18,height*.48+dy*15+4*Math.sin(clock*.75));
+    ctx.rotate(-.43+dy*.08+.024*Math.sin(clock*.45));
+    for(let j=0;j<2;j++){
+      if(j)ctx.drawImage(globe,-r,-r,r*2,r*2);
+      ctx.drawImage(rings[j],-2.4*r,-.8*r,4.8*r,1.6*r);
+      for(let i=0;i<240;i++){
+        const a=(i*2.39+clock*(.19+i%7*.023))%tau;
+        if((a<Math.PI)!==Boolean(j))continue;
+        const radius=r*(1.15+(i%33)/29);
+        const x=radius*Math.cos(a),y=radius*.27*Math.sin(a);
+        if(i%35===0)flare(ctx,x,y,r*.036,icy);
+        else {ctx.fillStyle='#eee6ffac';ctx.fillRect(x,y,1.6,1.5)}
+      }
+    }
+    ctx.restore();
+    const t=clock-burst;
+    if(t<1.1&&!reduced.matches){
+      const target=nodes[focus];
+      const x=target.offsetLeft,y=target.offsetTop;
+      for(let i=0;i<22;i++){
+        const u=(t-i*.014)/.76;
+        if(u<0||u>1)continue;
+        flare(ctx,x+(width*.5-x)*u,y+(height*.48-y)*u-r*.46*Math.sin(u*Math.PI),3.7-i*.15);
+      }
+    }
   }
   function tick(time){
-    if(time-previous>32){
+    if(time-previous>15){
       clock+=Math.min(.06,(time-previous)/1000);
       previous=time;
       dx+=(px-dx)*.08;dy+=(py-dy)*.08;
@@ -167,7 +173,7 @@
   }
   function sync(){
     cancelAnimationFrame(frame);
-    if(visible && !document.hidden && !reduced.matches)frame=requestAnimationFrame(tick);
+    if(visible && !paused && !document.hidden && !reduced.matches)frame=requestAnimationFrame(tick);
     else draw();
   }
   addEventListener('pointermove',e=>{px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5},{passive:true});

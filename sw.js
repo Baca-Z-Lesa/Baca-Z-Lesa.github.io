@@ -3,7 +3,7 @@
 // Všetko ostatné z tohto webu: network-first, pri výpadku siete z cache.
 // Supabase (a iné cudzie domény) sa nikdy necachujú.
 // Pri zmene zoznamu alebo správania zvýš verziu.
-var VERSION = "neural-v3";
+var VERSION = "neural-v5";
 
 var PRECACHE = [
   "app.html",
@@ -12,6 +12,7 @@ var PRECACHE = [
   "assets/css/style.css",
   "assets/css/neural.css",
   "assets/js/neural.js",
+  "assets/js/universe.js",
   "assets/css/community.css",
   "assets/css/app.css",
   "assets/js/config.js",

@@ -18,9 +18,9 @@ if (!$row) {
     http_response_code(404);
     header('Content-Type: text/html; charset=utf-8');
     ?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Not found — Project Gallery</title><link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/shared.css"></head>
-<body><main class="wrap sp-missing"><p class="kicker">404</p><h1>This project isn't shared any more.</h1>
-<p class="lede">The link may be mistyped, or the author has taken the page down.</p><a class="btn btn-line" href="index.html">Project Gallery</a></main></body></html><?php
+<title>Not found — Neural</title><link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/shared.css"><link rel="stylesheet" href="assets/css/neural.css"></head>
+<body class="inner"><main class="wrap sp-missing"><p class="kicker">404</p><h1>This project isn't shared any more.</h1>
+<p class="lede">The link may be mistyped, or the author has taken the page down.</p><a class="btn btn-line" href="index.html">Neural</a></main></body></html><?php
     exit;
 }
 shared_db()->prepare('UPDATE shared_projects SET views = views + 1 WHERE id = ?')->execute([$row['id']]);
@@ -51,7 +51,7 @@ header('Content-Type: text/html; charset=utf-8');
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title><?= h($title) ?> — Project Gallery</title>
+<title><?= h($title) ?> — Neural</title>
 <meta name="description" content="<?= h($short !== '' ? $short : mb_substr($desc, 0, 160)) ?>">
 <meta property="og:type" content="website">
 <meta property="og:title" content="<?= h($title) ?>">
@@ -63,13 +63,13 @@ header('Content-Type: text/html; charset=utf-8');
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/shared.css">
-</head>
-<body>
-<header class="top">
+<link rel="stylesheet" href="assets/css/neural.css"></head>
+<body class="inner">
+<header class="top shared-static">
   <div class="wrap top-in">
     <a class="brand" href="index.html">
       <img class="logo" src="assets/img/logo.svg" width="26" height="26" alt="">
-      Project Gallery
+      Neural
     </a>
     <nav><a href="index.html">Get the app</a></nav>
   </div>
@@ -123,7 +123,7 @@ header('Content-Type: text/html; charset=utf-8');
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <p>Shared with <a href="index.html">Project Gallery</a> · updated <?= h(substr((string)$row['updated_at'], 0, 10)) ?></p>
+    <p>Shared with <a href="index.html">Neural</a> · updated <?= h(substr((string)$row['updated_at'], 0, 10)) ?></p>
   </div>
 </footer>
 </body>

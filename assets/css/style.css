@@ -83,7 +83,7 @@ h1 em { font-style: italic; background: linear-gradient(transparent 62%, var(--m
 /* ---------- note */
 .note { margin-top: -1px; padding-top: 80px; }
 .note-card {
-  max-width: 680px; margin: 0 auto; background: #FFFDF7; border: 1px solid var(--line);
+  max-width: 680px; margin: 0 auto; background: var(--paper-2); border: 1px solid var(--line);
   padding: 38px 44px; transform: rotate(-.6deg); box-shadow: 0 1px 0 var(--line), 6px 8px 0 var(--paper-2);
 }
 .note-card h2 { font: 400 30px/1.2 var(--serif); margin: 0 0 16px; }
@@ -129,7 +129,7 @@ h1 em { font-style: italic; background: linear-gradient(transparent 62%, var(--m
 
 /* ---------- pricing */
 .pricing { padding-top: 110px; }
-.plans { display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 0; border: 1.5px solid var(--ink); border-radius: 10px; overflow: visible; background: #FFFDF7; }
+.plans { display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 0; border: 1.5px solid var(--ink); border-radius: 10px; overflow: visible; background: var(--paper-2); }
 .plan { padding: 34px 30px 32px; position: relative; display: flex; flex-direction: column; }
 .plan + .plan { border-left: 1.5px solid var(--ink); }
 .plan-main { background: var(--ink); color: var(--paper); margin: -12px 0; border-radius: 10px; border-left: 0 !important; z-index: 1; padding-top: 46px; }

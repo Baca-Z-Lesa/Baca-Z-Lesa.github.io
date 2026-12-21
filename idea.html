@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>New idea — Project Gallery</title>
-<meta name="description" content="Jot down a project idea – it lands in the Idea inbox of your Project Gallery app.">
-<meta name="theme-color" content="#F2EEE6">
+<title>New idea — Neural</title>
+<meta name="description" content="Jot down a project idea – it lands in the Idea inbox of your Neural app.">
+<meta name="theme-color" content="#080810">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/img/app-icon-180.png">
@@ -23,7 +23,7 @@
   .idea-box { display: flex; flex-direction: column; gap: 14px; }
   .idea textarea, .idea input {
     width: 100%; font: 18px/1.5 var(--sans); color: var(--ink);
-    background: #fff; border: 1.5px solid var(--ink); border-radius: 10px;
+    background: var(--paper-2); border: 1.5px solid var(--ink); border-radius: 10px;
     box-shadow: 4px 4px 0 var(--paper-2); padding: 14px 16px; outline: none;
   }
   .idea textarea { min-height: 38vh; max-height: 70vh; resize: vertical; }
@@ -53,24 +53,25 @@
     .idea-row .idea-hint { display: none; }
   }
 </style>
+<link rel="stylesheet" href="assets/css/neural.css">
 </head>
-<body>
-<header class="top">
-  <div class="wrap top-in">
-    <a class="brand" href="index.html"><img class="logo" src="assets/img/logo.svg" width="26" height="26" alt=""> Project Gallery</a>
-    <nav><a href="explore.html">Community</a><a href="trends.html">Trends</a><a href="index.html#how">How it works</a><a href="app.html">My gallery</a><a href="account.html">Account</a><a class="nav-dl" data-href="download" href="#">Download</a></nav>
-  </div>
-</header>
-<main class="wrap idea">
+<body class="inner">
+<header class="mast"><div class="shell">
+<a class="wordmark" href="index.html"><img width="34" height="34" src="assets/img/logo.svg" alt="">Neural</a>
+<nav id="links" aria-label="Main"><a href="index.html#features">Features</a><a href="explore.html">Community</a><a href="trends.html">Trends</a><a href="pro.html">Pro</a><a href="account.html">Account</a></nav>
+<div class="account-links"><a href="app.html">My gallery <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="small-dl" data-href="download" href="downloads/ProjectGallery-Setup-3.0.0.exe"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download</a></div>
+<button class="navtoggle" aria-expanded="false" aria-controls="links" aria-label="Menu"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 16h18"/></svg></button>
+</div></header>
+<div class="workspace"><main class="wrap idea">
   <a class="idea-back" id="back" href="app.html">← My gallery</a>
   <p class="kicker">Quick idea<span class="idea-demo" id="demo" hidden>Demo</span></p>
-  <h1>Jot it down.</h1>
+  <h1>Idea inbox</h1>
 
   <p class="idea-msg err" id="fatal" hidden>Couldn't load the page. Please refresh.</p>
 
   <!-- prihlásenie -->
   <form class="idea-box" id="signin" hidden novalidate>
-    <p class="lede" style="font-size:17px;margin:0">Sign in with your Project Gallery account. We'll e-mail you a 6-digit code.</p>
+    <p class="lede" style="font-size:17px;margin:0">Sign in with your Neural account. We'll e-mail you a 6-digit code.</p>
     <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-label="E-mail">
     <input id="code" class="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" aria-label="Code from e-mail" hidden>
     <div class="idea-row">
@@ -95,14 +96,9 @@
     <h2>Saved from this device</h2>
     <ul id="recentList"></ul>
   </section>
-</main>
+</main><div class="orbit ice"><canvas aria-hidden="true"></canvas><button type="button" class="pause" aria-label="Pause animation">Ⅱ</button></div></div>
 
-<footer class="foot">
-  <div class="wrap foot-in">
-    <p>© <span data-year>2026</span> <span data-site="author">the author</span>.</p>
-    <p class="foot-links"><a href="index.html">Home</a><a href="explore.html">Community</a><a href="privacy.html">Privacy</a><a data-href="mailto" href="#">Contact</a></p>
-  </div>
-</footer>
+<footer class="shell bottom"><a class="wordmark" href="index.html"><img width="34" height="34" src="assets/img/logo.svg" alt="">Neural</a><div><a href="index.html#pricing">Plans</a><a href="index.html#faq">FAQ</a><a href="app.html">My gallery</a><a href="idea.html">Idea inbox</a><a href="account.html">Account</a><a data-href="mailto" href="#">Contact</a><a data-href="github" href="#">GitHub</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div><small>© <span data-year></span> <span data-site="author"></span></small></footer>
 <script src="assets/js/config.js"></script>
 <script src="assets/js/main.js"></script>
 <script src="assets/js/pg.js"></script>
@@ -233,5 +229,7 @@ if ("serviceWorker" in navigator) {
   try { navigator.serviceWorker.register("sw.js").catch(function () {}); } catch (e) {}
 }
 </script>
+<script src="assets/js/universe.js"></script>
+<script src="assets/js/neural.js"></script>
 </body>
 </html>

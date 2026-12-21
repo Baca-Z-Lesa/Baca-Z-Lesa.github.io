@@ -10,7 +10,7 @@
 .form label { display: flex; flex-direction: column; gap: 8px; font-weight: 600; font-size: 15px; }
 .form input[type=email], .form input[type=text], .form input[type=password] {
   font: 17px var(--sans); padding: 13px 14px; border: 1.5px solid var(--ink); border-radius: 8px;
-  background: #FFFDF7; color: var(--ink); outline: none;
+  background: var(--paper-2); color: var(--ink); outline: none;
 }
 .form input:focus { box-shadow: 3px 3px 0 var(--marker); }
 .form .check { flex-direction: row; align-items: flex-start; gap: 12px; font-weight: 400; color: var(--ink-2); }
@@ -18,8 +18,8 @@
 .form .btn { align-self: flex-start; cursor: pointer; font-family: var(--sans); }
 .hint { font: 400 14px/1.5 var(--sans); color: var(--muted); margin: 0; }
 
-.msg { background: #FFFDF7; border: 1.5px solid var(--ink); border-left-width: 6px; padding: 12px 16px; border-radius: 6px; max-width: 520px; }
-.msg-err { border-color: #B3261E; color: #7A1A14; }
+.msg { background: var(--paper-2); border: 1.5px solid var(--ink); border-left-width: 6px; padding: 12px 16px; border-radius: 6px; max-width: 520px; }
+.msg-err { border-color: #ff8d97; color: #f9959f; }
 
 .co-sum { background: var(--ink); color: var(--paper); border-radius: 10px; padding: 30px 30px 26px; position: sticky; top: 96px; }
 .co-sum h2 { font: 600 13px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: #A9A4B8; margin: 0 0 20px; }
@@ -35,7 +35,7 @@
 .done.narrow { max-width: 560px; }
 .keybox { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin: 6px 0 22px; }
 .keybox code {
-  font: 600 clamp(20px, 3vw, 30px)/1 var(--mono); letter-spacing: .04em; background: #FFFDF7;
+  font: 600 clamp(20px, 3vw, 30px)/1 var(--mono); letter-spacing: .04em; background: var(--paper-2);
   border: 1.5px dashed var(--ink); padding: 18px 22px; border-radius: 8px; user-select: all;
 }
 .keybox .btn { cursor: pointer; font-family: var(--sans); }

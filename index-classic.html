@@ -3,39 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project Gallery — all your projects in one window</title>
+<title>Neural — all your projects in one window</title>
 <meta name="description" content="A small Windows app that turns the folder full of your old and new projects into a gallery you can actually open, run and show to people.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="index.html">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
-<meta property="og:title" content="Project Gallery">
+<meta property="og:title" content="Neural">
 <meta property="og:description" content="All your projects in one window. Free for Windows, Pro for 4.99 €.">
 <meta property="og:image" content="assets/img/gallery.jpg">
+<link rel="stylesheet" href="assets/css/neural.css">
 </head>
-<body>
+<body class="inner">
 
-<header class="top">
-  <div class="wrap top-in">
-    <a class="brand" href="#">
-      <img class="logo" src="assets/img/logo.svg" width="26" height="26" alt="">
-      Project Gallery
-    </a>
-    <nav>
-      <a href="#features">What it does</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
-      <a class="nav-dl" data-href="download" href="#">Download</a>
-    </nav>
-  </div>
-</header>
+<header class="mast"><div class="shell">
+<a class="wordmark" href="index.html"><img width="34" height="34" src="assets/img/logo.svg" alt="">Neural</a>
+<nav id="links" aria-label="Main"><a href="index.html#features">Features</a><a href="explore.html">Community</a><a href="trends.html">Trends</a><a href="pro.html">Pro</a><a href="account.html">Account</a></nav>
+<div class="account-links"><a href="app.html">My gallery <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="small-dl" data-href="download" href="downloads/ProjectGallery-Setup-3.0.0.exe"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download</a></div>
+<button class="navtoggle" aria-expanded="false" aria-controls="links" aria-label="Menu"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 16h18"/></svg></button>
+</div></header>
 
 <main>
 
 <section class="hero wrap">
   <p class="kicker">Windows app · <span data-site="version">1.3.0</span></p>
   <h1>All your projects,<br>finally in <em>one</em> window.</h1>
-  <p class="lede">You know the folder. School assignments, half-finished games, that one tool you wrote at 2 a.m. and never opened again. Project Gallery turns it into a wall of cards you can open, run, present and actually be proud of.</p>
+  <p class="lede">You know the folder. School assignments, half-finished games, that one tool you wrote at 2 a.m. and never opened again. Neural turns it into a wall of cards you can open, run, present and actually be proud of.</p>
   <div class="cta">
     <a class="btn btn-ink" data-href="download" href="#">Download for Windows</a>
     <a class="btn btn-line" href="#pricing">Get Pro — <span data-site="pricePro">4.99 €</span></a>
@@ -46,7 +39,7 @@
 <section class="shot-band">
   <div class="wrap">
     <figure class="hero-shot">
-      <img src="assets/img/gallery.jpg" width="1710" height="979" alt="Project Gallery main window with project cards" data-zoom>
+      <img src="assets/img/gallery.jpg" width="1710" height="979" alt="Neural main window with project cards" data-zoom>
       <figcaption><span class="hand">↑ that's my actual gallery, not a mockup</span></figcaption>
     </figure>
   </div>
@@ -214,17 +207,11 @@
 
 </main>
 
-<footer class="foot">
-  <div class="wrap foot-in">
-    <p>© <span data-year>2026</span> <span data-site="author">the author</span>. Made in Slovakia.</p>
-    <p class="foot-links"><a data-href="mailto" href="#">Contact</a><a href="terms.html">Terms &amp; refunds</a><a href="privacy.html">Privacy</a></p>
-    <p class="foot-small">This site uses no cookies and no analytics.</p>
-  </div>
-</footer>
+<footer class="shell bottom"><a class="wordmark" href="index.html"><img width="34" height="34" src="assets/img/logo.svg" alt="">Neural</a><div><a href="index.html#pricing">Plans</a><a href="index.html#faq">FAQ</a><a href="app.html">My gallery</a><a href="idea.html">Idea inbox</a><a href="account.html">Account</a><a data-href="mailto" href="#">Contact</a><a data-href="github" href="#">GitHub</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div><small>© <span data-year></span> <span data-site="author"></span></small></footer>
 
 <div class="lightbox" hidden><img alt=""></div>
 
 <script src="assets/js/config.js"></script>
 <script src="assets/js/main.js"></script>
-</body>
+<script src="assets/js/neural.js"></script></body>
 </html>

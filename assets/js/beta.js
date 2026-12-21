@@ -30,7 +30,7 @@
     }[step];
   }
 
-  if (!window.PG || PG.demo) {
+  if (!window.PG) {
     message('Open the Pro page outside demo mode to apply.', true);
     return;
   }
@@ -73,7 +73,7 @@
         show('apply');
       }
       if (PG.session()?.email?.toLowerCase() !== address) throw 'auth';
-      const result = await PG.authed('POST', '/rest/v1/rpc/submit_feedback', {
+      const result = await PG.submitFeedback({
         p_kind: 'other',
         p_body: '[NEURAL PRO BETA]\nFeature: ' + selected + '\nProject: ' + description,
         p_contact: '', p_version: SITE.version, p_lang: 'en'

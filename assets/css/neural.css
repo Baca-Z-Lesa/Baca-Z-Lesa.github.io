@@ -363,3 +363,5 @@ body.inner:not(.landing) .workspace main{min-height:0}
  .inner .ap-actions{width:100%;display:flex;gap:7px;flex-wrap:wrap}
  .inner .ap-actions .btn{flex:1 0 auto;white-space:nowrap;font-size:14px;padding:10px 8px;display:inline-flex;justify-content:center;align-items:center}
 }
+
+.mast .account-links .small-dl{display:flex}

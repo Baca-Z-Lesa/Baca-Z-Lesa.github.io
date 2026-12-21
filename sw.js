@@ -3,23 +3,19 @@
 // Všetko ostatné z tohto webu: network-first, pri výpadku siete z cache.
 // Supabase (a iné cudzie domény) sa nikdy necachujú.
 // Pri zmene zoznamu alebo správania zvýš verziu.
-var VERSION = "neural-v5";
+var VERSION = "neural-v6";
 
 var PRECACHE = [
-  "app.html",
-  "idea.html",
+  "index.html",
   "manifest.webmanifest",
   "assets/css/style.css",
   "assets/css/neural.css",
   "assets/js/neural.js",
   "assets/js/universe.js",
   "assets/css/community.css",
-  "assets/css/app.css",
   "assets/js/config.js",
   "assets/js/main.js",
   "assets/js/pg.js",
-  "assets/js/app.js",
-  "assets/js/app-edit.js",
   "assets/img/logo.svg",
   "assets/img/favicon.svg",
   "assets/img/app-icon-192.png",
@@ -28,7 +24,7 @@ var PRECACHE = [
   "assets/img/app-icon-180.png"
 ];
 
-var STATIC = /\/(app\.html|idea\.html|manifest\.webmanifest|assets\/css\/[^/]+\.css|assets\/js\/[^/]+\.js|assets\/img\/(app-icon-[^/]+\.png|logo\.svg|favicon\.svg))$/;
+var STATIC = /\/(manifest\.webmanifest|assets\/css\/[^/]+\.css|assets\/js\/[^/]+\.js|assets\/img\/(app-icon-[^/]+\.png|logo\.svg|favicon\.svg))$/;
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) {
@@ -60,6 +56,10 @@ self.addEventListener("fetch", function (e) {
   if (/(^|\.)supabase\.co$/.test(url.hostname)) return;   // nikdy necachovať
   if (url.origin !== self.location.origin) return;          // cudzie domény rieši prehliadač
   if (req.headers.has("range")) return;                     // video/audio
+  if (/\/(app|idea|index-classic)\.html$/.test(url.pathname)) {
+    e.respondWith(Response.redirect(new URL('index.html', self.registration.scope).href,302));
+    return;
+  }
   if (STATIC.test(url.pathname)) {
     var key = keyOf(url);
     var net = fetch(req).then(function (res) { return store(key, res); });

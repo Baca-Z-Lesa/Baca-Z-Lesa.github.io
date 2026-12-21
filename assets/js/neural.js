@@ -11,12 +11,6 @@
       toggle.setAttribute('aria-expanded','false');
       header.append(toggle);
     }
-    const mobile = document.querySelector('.account-links a');
-    if (mobile) {
-      const shortcut=mobile.cloneNode(true);
-      shortcut.className='mobile-gallery';
-      links.append(shortcut);
-    }
     function menu(open) {
       toggle.setAttribute('aria-expanded',String(open));
       links.classList.toggle('open',open);
@@ -80,6 +74,6 @@
         observer.unobserve(entry.target);
       }
     });
-    document.querySelectorAll('.feature>div,.feature .frame,.plans article,.maker,.questions').forEach(el=>observer.observe(el));
+    document.querySelectorAll('.feature>div,.feature .frame,.plans article,.questions').forEach(el=>observer.observe(el));
   }
 })();

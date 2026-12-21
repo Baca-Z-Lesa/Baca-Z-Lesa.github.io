@@ -2,13 +2,25 @@
 (function () {
   var S = window.SITE || {};
   var $ = function (id) { return document.getElementById(id); };
-  var SELECT = "id,owner,name,short_desc,description,tags,language,unity_version,status,repo_url,download_url,banner,screenshots,likes,created_at," +
+  var SELECT = "visibility,hidden,id,owner,name,short_desc,description,tags,language,unity_version,status,repo_url,download_url,banner,screenshots,likes,created_at," +
                "author:public_profiles(name,avatar_url,role,github,website)";
 
+  function siteAuthor(author) {
+    if (!author) return false;
+    const login = String(author.github || '').replace(/^https?:\/\/(www\.)?github\.com\//i,'').replace(/\/$/,'').toLowerCase();
+    return !!(S.author && String(author.name || '').trim().toLowerCase() === S.author.toLowerCase()) ||
+      !!(login && (S.github || '').toLowerCase() === 'https://github.com/'+login);
+  }
+  function publicEntry(project) {
+    return project.visibility === 'public' && project.hidden === false && !siteAuthor(project.author);
+  }
   function api(path) {
+    const isProjects = path.startsWith('/rest/v1/public_projects?');
+    if (isProjects) path += '&visibility=eq.public';
+
     return fetch(S.supabaseUrl + path, { headers: { apikey: S.supabaseKey } }).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
-      return r.json();
+      return r.json().then(rows => isProjects ? rows.filter(publicEntry) : rows);
     });
   }
   // PostgREST oreže odpoveď na max-rows (Supabase: 1000) → stránkovať, kým nepríde neúplná strana
@@ -142,7 +154,7 @@
   function initDetail() {
     var id = new URLSearchParams(location.search).get("id") || "";
     if (!/^[0-9a-f-]{36}$/i.test(id)) { $("detail").innerHTML = '<p class="cm-empty">Project not found.</p>'; return; }
-    api("/rest/v1/public_projects?select=" + SELECT + "&id=eq." + id).then(function (rows) {
+    api("/rest/v1/public_projects?select=" + SELECT + "&hidden=eq.false&id=eq." + id).then(function (rows) {
       var p = rows[0];
       if (!p) { $("detail").innerHTML = '<p class="cm-empty">This project isn\'t public (anymore).</p>'; return; }
       document.title = p.name + " — Neural Community";
@@ -214,7 +226,7 @@
       creatorStats(id)
     ]).then(function (r) {
       var pr = r[0][0], st = r[1];
-      if (!pr) { $("profile").innerHTML = '<p class="cm-empty">Creator not found.</p>'; return; }
+      if (!pr || siteAuthor(pr)) { $("profile").innerHTML = '<p class="cm-empty">Creator not found.</p>'; return; }
       (function () {
         var list = st.list, cop = st.cop, likes = st.likes, followers = st.followers, unity = false;
         list.forEach(function (p) { unity = unity || !!p.unity_version; });
@@ -360,11 +372,12 @@
     }
     function fromRpc(k, list) {
       return list.map(function (r) {
+        if (k === "creators" && siteAuthor(authors[r.id] || r)) return null;
         if (k === "creators")
           return { uid: r.id, name: r.name || (authors[r.id] || {}).name, av: authors[r.id] || { name: r.name }, score: r.score, unit: "♥",
                    sub: "♥ " + r.score + " this " + period };
         var p = projects[r.id];
-        if (p && p.visibility && p.visibility !== "public") return null;   // len priatelia sa nikdy neukazujú
+        if (!p || !publicEntry(p)) return null;   // len priatelia sa nikdy neukazujú
         return { pid: r.id, uid: r.owner, name: (p && p.name) || r.name, av: (p && p.author) || authors[r.owner] || {}, score: r.score, unit: "♥",
                  sub: ((p && p.author) || authors[r.owner] || {}).name || "Unknown creator", p: p };
       }).filter(Boolean);

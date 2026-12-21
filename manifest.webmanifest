@@ -1,25 +1,32 @@
 {
   "name": "Neural",
   "short_name": "Neural",
-  "description": "Your Neural projects and a quick idea inbox, on the web.",
-  "id": "app.html",
-  "start_url": "app.html",
+  "description": "Neural for Windows",
+  "id": "index.html",
+  "start_url": "index.html",
   "scope": "./",
   "display": "standalone",
   "theme_color": "#080810",
   "background_color": "#080810",
   "icons": [
-    { "src": "assets/img/app-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "assets/img/app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "assets/img/app-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
-  ],
-  "shortcuts": [
     {
-      "name": "New idea",
-      "short_name": "Idea",
-      "description": "Jot down a project idea",
-      "url": "idea.html",
-      "icons": [{ "src": "assets/img/app-icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "src": "assets/img/app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/app-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
-  ]
+  ],
+  "shortcuts": []
 }
